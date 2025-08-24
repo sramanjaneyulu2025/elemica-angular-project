@@ -1,12 +1,26 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { SharedComponent } from '../shared/shared.component';
+import { FeatureComponent } from './feature/feature.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, FormsModule, SharedComponent, FeatureComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('angular-demo');
+  title = 'Angular Demo App';
+  inputValue = '';
+
+  showAlert(msg: string) {
+    window.alert(msg);
+  }
+
+  handleChildEvent(value: string) {
+    console.log('Received from child:', value);
+    window.alert('Child says: ' + value);
+  }
 }
